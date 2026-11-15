@@ -97,6 +97,41 @@ vim.keymap.set("n", "<leader>w", function()
 	end
 end, { desc = "Toggle line wrap" })
 
+-- Toggle Terminal
+local terminal_buf = nil
+
+local function toggle_terminal()
+  local height = math.floor(vim.o.lines * 0.3)
+
+  for _, win in ipairs(vim.api.nvim_list_wins()) do
+    local buf = vim.api.nvim_win_get_buf(win)
+
+    if buf == terminal_buf then
+      vim.api.nvim_win_close(win, false)
+      return
+    end
+  end
+
+  -- use existing terminal buffer
+  if terminal_buf and vim.api.nvim_buf_is_valid(terminal_buf) then
+    vim.cmd("botright " .. height .. "split")
+    vim.api.nvim_win_set_buf(0, terminal_buf)
+  else
+    -- create new terminal buffer
+    vim.cmd("botright " .. height .. "split")
+    vim.cmd("terminal")
+    terminal_buf = vim.api.nvim_get_current_buf()
+  end
+
+  vim.cmd("startinsert")
+end
+
+vim.keymap.set("n", "<leader>tt", toggle_terminal , { desc = "Toggle Terminal" })
+vim.keymap.set("t", "<leader>tt", function()
+  vim.cmd("stopinsert")
+  toggle_terminal()
+end, { desc = "Toggle Terminal" })
+
 -- Function loads additional modules
 local function load_module(module)
   local path = package.searchpath(module, package.path)
