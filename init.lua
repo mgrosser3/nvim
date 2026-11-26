@@ -201,3 +201,23 @@ load_module("plugins")
 -- Must be set after OS-specific config to
 -- use the correct clipboard provider!
 vim.opt.clipboard:append("unnamedplus")
+
+
+vim.pack.add({
+  { src = "https://github.com/ibhagwan/fzf-lua" },
+})
+
+-- fzf-lua configuration
+-- https://github.com/ibhagwan/fzf-lua
+
+local fzf = require("fzf-lua")
+
+fzf.setup({})
+
+vim.keymap.set("n", "<leader>ff", fzf.files, { desc = "Find files" })
+vim.keymap.set("n", "<leader>fg", fzf.git_files, { desc = "Find git files" })
+vim.keymap.set("n", "<leader>fb", fzf.buffers, { desc = "Find buffers" })
+vim.keymap.set("n", "<leader>fh", fzf.helptags, { desc = "Find help tags" })
+vim.keymap.set("n", "<leader>fc", fzf.commands, { desc = "Find commands" })
+vim.keymap.set("n", "<leader>fr", fzf.registers, { desc = "Find register" })
+vim.keymap.set("n", "<leader>fd", fzf.live_grep, { desc = "Live grep" })
