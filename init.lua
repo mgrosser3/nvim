@@ -134,10 +134,8 @@ end, { desc = "Toggle Terminal" })
 
 -- Function loads additional modules
 local function load_module(module)
-  local path = package.searchpath(module, package.path)
-
-  -- nothing to load
-  if not path then
+  -- nothing to load (searches the 'runtimepath', e.g. ./lua/<module>.lua)
+  if #vim.loader.find(module) == 0 then
     return false
   end
 
@@ -145,7 +143,7 @@ local function load_module(module)
   local ok, err = pcall(require, module)
 
   if not ok then
-    vim.notify("Failed to laod module '"..module.."':\n"..err,
+    vim.notify("Failed to load module '"..module.."':\n"..err,
       vim.log.levels.ERROR)
     return false
   end
