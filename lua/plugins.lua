@@ -2,14 +2,11 @@
 -- Plugin loader
 --
 -- Loads every Lua file in ./lua/plugins/ (e.g. ./lua/plugins/fzf-lua.lua).
--- Each file installs and configures a single plugin, typically via vim.pack.add().
--- Files are loaded in alphabetical order; an error in one file is reported
+-- Files are loaded in alphabetical order and an error in one file is reported
 -- but does not prevent the others from loading.
 --
 
-local M = {}
-
-function M.load_all()
+local function load_all()
   local dir = vim.fs.joinpath(vim.fn.stdpath("config"), "lua", "plugins")
 
   local names = {}
@@ -30,6 +27,4 @@ function M.load_all()
   end
 end
 
-M.load_all()
-
-return M
+load_all()
