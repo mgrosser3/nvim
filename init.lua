@@ -73,6 +73,9 @@ vim.keymap.set("n", "<leader>e", vim.cmd.Ex, { desc = "netrw" })
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv") -- move up
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv") -- move down
 
+-- shift + tabulator decrease indention 
+vim.keymap.set("i", "<S-Tab>", "<C-d>", { desc = "Decrease indentation" })
+
 -- Add new line in normal mode
 vim.keymap.set("n", "<S-CR>", "o<ESC>")
 
