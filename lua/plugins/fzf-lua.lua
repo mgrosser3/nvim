@@ -2,13 +2,13 @@
 -- https://github.com/ibhagwan/fzf-lua
 
 vim.pack.add({
-  { src = "https://github.com/ibhagwan/fzf-lua" },
+	{ src = "https://github.com/ibhagwan/fzf-lua" },
 })
 
 local fzf = require("fzf-lua")
 
 fzf.setup({
-  winopts = { preview = { wrap = true } },
+	winopts = { preview = { wrap = true } },
 })
 
 vim.keymap.set("n", "<leader>ff", fzf.files, { desc = "Find files" })
@@ -21,11 +21,11 @@ vim.keymap.set("n", "<leader>fd", fzf.live_grep, { desc = "Live grep" })
 
 -- Files changed on the current branch since it left develop, like in a merge request.
 local function branch_diff(opts)
-  local base = vim.trim(vim.fn.system({ "git", "merge-base", "origin/develop", "HEAD" }))
-  fzf.git_diff(vim.tbl_extend("force", { ref1 = base, ref = "HEAD" }, opts or {}))
+	local base = vim.trim(vim.fn.system({ "git", "merge-base", "origin/develop", "HEAD" }))
+	fzf.git_diff(vim.tbl_extend("force", { ref1 = base, ref = "HEAD" }, opts or {}))
 end
 
 vim.keymap.set("n", "<leader>gd", branch_diff, { desc = "Diff against develop" })
 vim.keymap.set("n", "<leader>gm", function()
-  branch_diff({ cmd = "git --no-pager diff --color=always --name-only {ref1} {ref} -- '**/src/main/**'" })
+	branch_diff({ cmd = "git --no-pager diff --color=always --name-only {ref1} {ref} -- '**/src/main/**'" })
 end, { desc = "Diff against develop (main code)" })
