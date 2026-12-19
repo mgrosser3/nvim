@@ -73,7 +73,7 @@ vim.keymap.set("n", "<leader>e", vim.cmd.Ex, { desc = "netrw" })
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv") -- move up
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv") -- move down
 
--- shift + tabulator decrease indention 
+-- shift + tabulator decrease indention
 vim.keymap.set("i", "<S-Tab>", "<C-d>", { desc = "Decrease indentation" })
 
 -- Add new line in normal mode
@@ -90,7 +90,7 @@ vim.keymap.set("i", "<C-c>", "<ESC>")
 -- Disabled by default in Neovim 0.11.
 vim.diagnostic.config({ virtual_text = true })
 
--- Toggle line wrapping 
+-- Toggle line wrapping
 vim.keymap.set("n", "<leader>w", function()
 	vim.opt.wrap = not vim.opt.wrap:get()
 	if vim.opt.wrap:get() then
@@ -104,58 +104,57 @@ end, { desc = "Toggle line wrap" })
 local terminal_buf = nil
 
 local function toggle_terminal()
-  local height = math.floor(vim.o.lines * 0.3)
+	local height = math.floor(vim.o.lines * 0.3)
 
-  for _, win in ipairs(vim.api.nvim_list_wins()) do
-    local buf = vim.api.nvim_win_get_buf(win)
+	for _, win in ipairs(vim.api.nvim_list_wins()) do
+		local buf = vim.api.nvim_win_get_buf(win)
 
-    if buf == terminal_buf then
-      vim.api.nvim_win_close(win, false)
-      return
-    end
-  end
+		if buf == terminal_buf then
+			vim.api.nvim_win_close(win, false)
+			return
+		end
+	end
 
-  -- use existing terminal buffer
-  if terminal_buf and vim.api.nvim_buf_is_valid(terminal_buf) then
-    vim.cmd("botright " .. height .. "split")
-    vim.api.nvim_win_set_buf(0, terminal_buf)
-  else
-    -- create new terminal buffer
-    vim.cmd("botright " .. height .. "split")
-    vim.cmd("terminal")
-    terminal_buf = vim.api.nvim_get_current_buf()
-  end
+	-- use existing terminal buffer
+	if terminal_buf and vim.api.nvim_buf_is_valid(terminal_buf) then
+		vim.cmd("botright " .. height .. "split")
+		vim.api.nvim_win_set_buf(0, terminal_buf)
+	else
+		-- create new terminal buffer
+		vim.cmd("botright " .. height .. "split")
+		vim.cmd("terminal")
+		terminal_buf = vim.api.nvim_get_current_buf()
+	end
 
-  vim.cmd("startinsert")
+	vim.cmd("startinsert")
 end
 
-vim.keymap.set("n", "<leader>tt", toggle_terminal , { desc = "Toggle Terminal" })
+vim.keymap.set("n", "<leader>tt", toggle_terminal, { desc = "Toggle Terminal" })
 vim.keymap.set("t", "<leader>tt", function()
-  vim.cmd("stopinsert")
-  toggle_terminal()
+	vim.cmd("stopinsert")
+	toggle_terminal()
 end, { desc = "Toggle Terminal" })
 
 -- Function loads additional modules
 local function load_module(module)
-  -- nothing to load (searches the 'runtimepath', e.g. ./lua/<module>.lua)
-  if #vim.loader.find(module) == 0 then
-    return false
-  end
+	-- nothing to load (searches the 'runtimepath', e.g. ./lua/<module>.lua)
+	if #vim.loader.find(module) == 0 then
+		return false
+	end
 
-  -- load module
-  local ok, err = pcall(require, module)
+	-- load module
+	local ok, err = pcall(require, module)
 
-  if not ok then
-    vim.notify("Failed to load module '"..module.."':\n"..err,
-      vim.log.levels.ERROR)
-    return false
-  end
+	if not ok then
+		vim.notify("Failed to load module '" .. module .. "':\n" .. err, vim.log.levels.ERROR)
+		return false
+	end
 
-  return true
+	return true
 end
 
 --
--- Additional custom options 
+-- Additional custom options
 -- ./lua/options.lua
 --
 load_module("options")
@@ -196,9 +195,8 @@ end
 --
 -- Configure your custom plugin management using either
 -- Neovim's built-in package manager or Lazy.nvim.
--- 
+--
 load_module("plugins")
 
 -- Must be set after OS-specific config to
 -- use the correct clipboard provider!
-vim.opt.clipboard:append("unnamedplus")
